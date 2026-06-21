@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | ABC University{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-custom p-4">
+            <h5 class="mb-4 display-font text-dark">{{ title }} Details</h5>
+            
+            <form method="POST" class="needs-validation" novalidate>
+                {% csrf_token %}
+                
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="id_enrollment_no" class="form-label fw-semibold text-muted">Enrollment Number</label>
+                        {{ form.enrollment_no }}
+                        {% if form.enrollment_no.errors %}
+                            <div class="text-danger small mt-1">{{ form.enrollment_no.errors.0 }}</div>
+                        {% endif %}
+                        <div class="form-text small">This will also be the default login username and password.</div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for="id_name" class="form-label fw-semibold text-muted">Student Full Name</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger small mt-1">{{ form.name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for="id_father_name" class="form-label fw-semibold text-muted">Father's Name</label>
+                        {{ form.father_name }}
+                        {% if form.father_name.errors %}
+                            <div class="text-danger small mt-1">{{ form.father_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for="id_email" class="form-label fw-semibold text-muted">Email Address</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label for="id_mobile" class="form-label fw-semibold text-muted">Mobile Number</label>
+                        {{ form.mobile }}
+                        {% if form.mobile.errors %}
+                            <div class="text-danger small mt-1">{{ form.mobile.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <label for="id_course" class="form-label fw-semibold text-muted">Course / Branch</label>
+                        {{ form.course }}
+                        {% if form.course.errors %}
+                            <div class="text-danger small mt-1">{{ form.course.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-2">
+                        <label for="id_semester" class="form-label fw-semibold text-muted">Semester</label>
+                        {{ form.semester }}
+                        {% if form.semester.errors %}
+                            <div class="text-danger small mt-1">{{ form.semester.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="d-flex gap-2 justify-content-end">
+                    <a href="{% url 'manage_students' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary text-white px-4">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

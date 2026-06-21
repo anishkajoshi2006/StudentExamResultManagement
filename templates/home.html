@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC University | Examination & Result Management Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --uni-blue: #002855;
+            --uni-blue-light: #0b3c5d;
+            --uni-gold: #C5A059;
+            --uni-gold-hover: #b49048;
+            --uni-white: #ffffff;
+            --uni-dark: #0f172a;
+            --uni-gray: #f8fafc;
+            --uni-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--uni-dark);
+            background-color: var(--uni-white);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-display {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(0, 40, 85, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid var(--uni-gold);
+            padding: 0.8rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand-text {
+            color: var(--uni-white) !important;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand-text span {
+            color: var(--uni-gold);
+        }
+
+        .nav-link-custom {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin: 0 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--uni-gold) !important;
+        }
+
+        .btn-nav-login {
+            background-color: var(--uni-gold);
+            color: var(--uni-blue) !important;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.2s ease;
+            border: 1px solid var(--uni-gold);
+        }
+
+        .btn-nav-login:hover {
+            background-color: transparent;
+            color: var(--uni-gold) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(rgba(0, 40, 85, 0.85), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1920') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            color: var(--uni-white);
+            border-bottom: 5px solid var(--uni-gold);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title span {
+            color: var(--uni-gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        .btn-hero-primary {
+            background-color: var(--uni-gold);
+            color: var(--uni-blue);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--uni-gold);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-hero-primary:hover {
+            background-color: transparent;
+            color: var(--uni-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-secondary {
+            background-color: transparent;
+            color: var(--uni-white);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            border: 2px solid var(--uni-white);
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .btn-hero-secondary:hover {
+            background-color: var(--uni-white);
+            color: var(--uni-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background-color: var(--uni-white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--uni-gold);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--uni-blue);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--uni-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Styling */
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .section-title-wrap {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            color: var(--uni-blue);
+            font-size: 2.25rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.75rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--uni-gold);
+        }
+
+        /* Features */
+        .feature-card {
+            background-color: var(--uni-white);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--uni-gold);
+        }
+
+        .feature-icon-box {
+            width: 54px;
+            height: 54px;
+            background-color: rgba(0, 40, 85, 0.05);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            color: var(--uni-blue);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon-box {
+            background-color: var(--uni-blue);
+            color: var(--uni-gold);
+        }
+
+        /* Result Search Section */
+        .search-section {
+            background-color: var(--uni-blue);
+            color: var(--uni-white);
+            border-top: 5px solid var(--uni-gold);
+            border-bottom: 5px solid var(--uni-gold);
+        }
+
+        .search-box-wrap {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Notices */
+        .notice-card {
+            border: none;
+            border-left: 4px solid var(--uni-blue);
+            background-color: var(--uni-gray);
+            border-radius: 0 12px 12px 0;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .notice-card:hover {
+            border-left-color: var(--uni-gold);
+            transform: translateX(3px);
+            background-color: #f1f5f9;
+        }
+
+        .notice-date {
+            font-size: 0.8rem;
+            color: var(--uni-gold);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Quick Links & Footer */
+        .footer-top {
+            background-color: var(--uni-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 4rem 0 2rem;
+            border-top: 4px solid var(--uni-gold);
+        }
+
+        .footer-title {
+            color: var(--uni-white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--uni-gold);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--uni-gold);
+            padding-left: 3px;
+        }
+
+        .footer-bottom {
+            background-color: #0b0f19;
+            color: rgba(255, 255, 255, 0.4);
+            padding: 1.5rem 0;
+            font-size: 0.85rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255,255,255,0.05);
+            color: var(--uni-white);
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--uni-gold);
+            color: var(--uni-blue);
+        }
+        
+        /* Modal Result Styles */
+        .modal-result-header {
+            background-color: var(--uni-blue);
+            color: var(--uni-white);
+            border-bottom: 3px solid var(--uni-gold);
+        }
+        
+        .modal-result-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#home">
+                <i class="bi bi-mortarboard-fill me-2 fs-3 text-warning"></i>
+                <span class="navbar-brand-text">ABC <span>UNIVERSITY</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#features">Examinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#search">Results</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#notices">Notices</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="nav-link btn-nav-login" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right me-1"></i> Portal Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title mb-3">University Examination & <span>Result Management</span></h1>
+                    <p class="hero-subtitle">Secure, Fast and Transparent Examination Services. Offering digital transcript generation, scheduling notices, and instant result publications.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'login' %}" class="btn btn-hero-primary px-4 py-3"><i class="bi bi-shield-lock-fill me-2"></i>Student Login</a>
+                        <a href="#search" class="btn btn-hero-secondary px-4 py-3"><i class="bi bi-search me-2"></i>Check Results</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-num">{{ total_students }}</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-num">{{ total_courses }}</div>
+                        <div class="stat-label">Total Courses</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-num">{{ total_faculties }}</div>
+                        <div class="stat-label">Total Faculties</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-num">{{ total_exams }}</div>
+                        <div class="stat-label">Total Examinations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-padding" id="features">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2 class="section-title">Examination Portal Features</h2>
+                <p class="text-muted mt-2">Comprehensive suite of educational tools for administrative and student success</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="bi bi-laptop"></i></div>
+                        <h5>Online Examination Management</h5>
+                        <p class="text-muted small mb-0">Seamlessly configure exam schedules, branches, semesters, and max grade boundaries.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="bi bi-lightning-charge"></i></div>
+                        <h5>Instant Result Publishing</h5>
+                        <p class="text-muted small mb-0">Releasing marks is automated. Teachers enter marks drafts and admins publish results in bulk.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="bi bi-shield-check"></i></div>
+                        <h5>Secure Student Portal</h5>
+                        <p class="text-muted small mb-0">Student profiles are locked with individual login criteria synced to their Enrollment number.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="bi bi-database-fill-gear"></i></div>
+                        <h5>Secure Data Management</h5>
+                        <p class="text-muted small mb-0">Academic data is secured within robust SQLite architectures, allowing reliable access.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="bi bi-file-earmark-pdf"></i></div>
+                        <h5>Digital Marksheet Download</h5>
+                        <p class="text-muted small mb-0">Students can download beautifully generated PDF transcripts directly to local devices.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="bi bi-graph-up-arrow"></i></div>
+                        <h5>Performance Analytics</h5>
+                        <p class="text-muted small mb-0">Interactive student and teacher dashboards offering charts for average subject grades.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Search Section -->
+    <section class="section-padding search-section" id="search">
+        <div class="container text-center">
+            <h2 class="font-display mb-3 text-white">Public Result Checking Services</h2>
+            <p class="text-white-50 mb-5 max-width-600 mx-auto">Verify your results directly by entering your Enrollment ID below. For official copies, please log in to download the PDF marksheet.</p>
+            
+            <div class="search-box-wrap text-start">
+                <form id="result-search-form">
+                    <div class="mb-3">
+                        <label for="enrollmentNoInput" class="form-label text-white small font-monospace">ENROLLMENT NUMBER</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-0"><i class="bi bi-person text-muted"></i></span>
+                            <input type="text" class="form-control border-0" id="enrollmentNoInput" placeholder="e.g. EN202601" required>
+                            <button type="submit" class="btn btn-warning px-4 text-dark fw-bold" style="background-color: var(--uni-gold); border-color: var(--uni-gold);">
+                                Check Result
+                            </button>
+                        </div>
+                        <div id="search-feedback" class="text-danger small mt-2" style="display:none;"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Notices Section -->
+    <section class="section-padding" id="notices">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2 class="section-title">Latest Examination Notices</h2>
+                <p class="text-muted mt-2">Get recent schedules, declarations, and circular details</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="notice-card">
+                        <span class="notice-date">June 20, 2026</span>
+                        <h5 class="mt-2 text-dark font-display">End-Semester Grade Sheets Released</h5>
+                        <p class="text-muted small mb-0">Official academic grade sheets for the current semester exams have been published. Students can view results online.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="notice-card">
+                        <span class="notice-date">May 15, 2026</span>
+                        <h5 class="mt-2 text-dark font-display">Academic Calendar Clarification</h5>
+                        <p class="text-muted small mb-0">Examination regulations and details regarding grading algorithms, passing criteria, and transcripts have been updated.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="notice-card">
+                        <span class="notice-date">April 05, 2026</span>
+                        <h5 class="mt-2 text-dark font-display">Mid-Term Examination Circular</h5>
+                        <p class="text-muted small mb-0">Mid-term schedules and course coverage plans for all registered branches have been posted on student dashboards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About University Section -->
+    <section class="section-padding bg-light" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200" alt="University campus classroom" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="text-primary font-display mb-3" style="color: var(--uni-blue) !important;">About ABC University</h2>
+                    <p class="text-muted">Established in 1995, ABC University has remained a pioneer of higher education. We offer state-of-the-art technological training, science courses, and arts departments to prepare students for real-world contributions.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-sm-6 mb-3">
+                            <h6 class="font-display text-dark"><i class="bi bi-eye text-warning me-2"></i> Our Vision</h6>
+                            <p class="text-muted small mb-0">To serve as a center of educational excellence, fostering research, leadership, and digital literacy.</p>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <h6 class="font-display text-dark"><i class="bi bi-bullseye text-warning me-2"></i> Our Mission</h6>
+                            <p class="text-muted small mb-0">Delivering quality engineering and IT training, supporting fair examination procedures, and enabling transparency.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-top" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-mortarboard-fill me-2 fs-3 text-warning"></i>
+                        <h4 class="mb-0 text-white display-font">ABC UNIVERSITY</h4>
+                    </div>
+                    <p class="small text-white-50">Empowering future leaders through rigorous academic curricula, high-standard research models, and continuous evaluation systems.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="footer-title">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="#home">Academic Calendar</a></li>
+                        <li><a href="#about">Examination Rules</a></li>
+                        <li><a href="{% url 'login' %}">Student Portal</a></li>
+                        <li><a href="#search">Results Search</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-5 col-md-12">
+                    <h6 class="footer-title">Contact Office of Examinations</h6>
+                    <p class="small mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i> 102 University Road, Academic Block A, City Center, India</p>
+                    <p class="small mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i> exams@abcuniversity.edu</p>
+                    <p class="small"><i class="bi bi-telephone-fill text-warning me-2"></i> +91 12345 67890, +91 12345 67891</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="footer-bottom">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 ABC University. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Public Result Report Card Modal -->
+    <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0">
+                <div class="modal-header modal-result-header py-3">
+                    <h5 class="modal-title modal-result-title" id="resultModalLabel">
+                        <i class="bi bi-award-fill me-2 text-warning"></i> Examination Report Card
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="modal-result-body">
+                    <!-- Dynamic details will load here -->
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary px-4 py-2 small" data-bs-dismiss="modal">Close</button>
+                    <a href="{% url 'login' %}" class="btn btn-primary px-4 py-2 small text-white"><i class="bi bi-cloud-download me-1"></i> Log in to download official transcript</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Dynamic Result AJAX Search Logic -->
+    <script>
+        document.getElementById('result-search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const enrollmentNo = document.getElementById('enrollmentNoInput').value.trim();
+            const feedbackBox = document.getElementById('search-feedback');
+            feedbackBox.style.display = 'none';
+            
+            if (!enrollmentNo) return;
+            
+            // Fetch search result API
+            fetch(`/public-search/?enrollment_no=${encodeURIComponent(enrollmentNo)}`)
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(err => { throw new Error(err.error || 'Result search failed') });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Populate modal contents
+                    let resultsRows = '';
+                    data.results.forEach(res => {
+                        const statusBadge = res.status === 'Pass' 
+                            ? `<span class="badge bg-success-subtle text-success">Pass</span>`
+                            : `<span class="badge bg-danger-subtle text-danger">Fail</span>`;
+                            
+                        resultsRows += `
+                            <tr>
+                                <td class="font-monospace fw-semibold small text-primary">${res.subject_code}</td>
+                                <td>${res.subject_name}</td>
+                                <td class="small text-muted">${res.exam_name}</td>
+                                <td class="text-center">${res.max_marks}</td>
+                                <td class="text-center fw-bold">${res.marks_obtained}</td>
+                                <td class="text-center">${res.percentage}%</td>
+                                <td class="text-center"><span class="badge bg-secondary-subtle text-dark px-2">${res.grade}</span></td>
+                                <td class="text-center">${statusBadge}</td>
+                            </tr>
+                        `;
+                    });
+
+                    const overallStatusBadge = data.overall_status === 'Pass'
+                        ? `<span class="badge bg-success text-white px-3 py-1.5 fs-6">Pass</span>`
+                        : `<span class="badge bg-danger text-white px-3 py-1.5 fs-6">Fail</span>`;
+
+                    const bodyHtml = `
+                        <div class="row g-3 mb-4 border-bottom pb-3">
+                            <div class="col-md-6">
+                                <p class="mb-1 text-muted small">STUDENT NAME</p>
+                                <h5 class="text-dark font-display mb-0">${data.student_name}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1 text-muted small">ENROLLMENT NUMBER</p>
+                                <h5 class="text-dark font-display mb-0 font-monospace">${data.enrollment_no}</h5>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1 text-muted small">COURSE / BRANCH</p>
+                                <p class="text-dark fw-bold mb-0">${data.course}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1 text-muted small">SEMESTER</p>
+                                <p class="text-dark fw-bold mb-0">Semester ${data.semester}</p>
+                            </div>
+                        </div>
+                        
+                        <h6 class="text-primary font-display mb-3"><i class="bi bi-journals me-1"></i> Course Grades Summary</h6>
+                        <div class="table-responsive mb-4">
+                            <table class="table table-bordered align-middle">
+                                <thead class="table-light small">
+                                    <tr class="text-muted text-center font-monospace">
+                                        <th>CODE</th>
+                                        <th class="text-start">SUBJECT NAME</th>
+                                        <th>EXAMINATION</th>
+                                        <th>MAX</th>
+                                        <th>OBTAINED</th>
+                                        <th>PCT</th>
+                                        <th>GRADE</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${resultsRows}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="card p-3" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+                            <div class="row g-3 align-items-center text-center text-md-start">
+                                <div class="col-md-4 border-end">
+                                    <p class="mb-1 text-muted small">TOTAL OBTAINED</p>
+                                    <h4 class="mb-0 text-dark font-display">${data.total_obtained} / ${data.total_max}</h4>
+                                </div>
+                                <div class="col-md-4 border-end">
+                                    <p class="mb-1 text-muted small">OVERALL PERCENTAGE</p>
+                                    <h4 class="mb-0 text-dark font-display" style="color: var(--uni-blue);">${data.overall_percentage}%</h4>
+                                    <p class="mb-0 text-muted small">Overall Grade: <strong>${data.overall_grade}</strong></p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <p class="mb-1 text-muted small">RESULT STATUS</p>
+                                    ${overallStatusBadge}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('modal-result-body').innerHTML = bodyHtml;
+                    
+                    // Show modal
+                    const resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+                    resultModal.show();
+                })
+                .catch(error => {
+                    feedbackBox.textContent = error.message || 'No published result details found.';
+                    feedbackBox.style.display = 'block';
+                });
+        });
+    </script>
+</body>
+</html>

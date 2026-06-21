@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | ABC University{% endblock %}
+{% block page_title %}Login to ABC University Exam Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Overrides default margins to center the card on screen */
+    .sidebar {
+        display: none !important;
+    }
+    .main-wrapper {
+        margin-left: 0 !important;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .top-navbar {
+        display: none !important;
+    }
+    .content-body {
+        width: 100%;
+        max-width: 450px;
+        padding: 1.5rem !important;
+    }
+    .login-card {
+        border: none;
+        border-radius: 16px;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+    }
+    .login-header {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .btn-login {
+        background-color: #6366f1;
+        border: none;
+        font-family: 'Outfit', sans-serif;
+        font-weight: 600;
+        padding: 0.75rem;
+        transition: all 0.2s ease;
+    }
+    .btn-login:hover {
+        background-color: #4f46e5;
+    }
+    .form-icon {
+        position: relative;
+    }
+    .form-icon i {
+        position: absolute;
+        top: 50%;
+        left: 1rem;
+        transform: translateY(-50%);
+        color: #64748b;
+    }
+    .form-icon input {
+        padding-left: 2.75rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card login-card p-4">
+    <div class="card-body">
+        <div class="text-center mb-4">
+            <div class="d-flex align-items-center justify-content-center mb-3">
+                <i class="bi bi-mortarboard-fill me-2 fs-2" style="color: #C5A059;"></i>
+                <span class="fs-4" style="font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: 0.5px; color: #002855;">ABC <span style="color: #C5A059;">UNIVERSITY</span></span>
+            </div>
+            <h3 class="login-header">Welcome Back</h3>
+            <p class="text-muted small">Sign in to access your exam results and schedules</p>
+        </div>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label font-monospace small text-muted">USERNAME / ENROLLMENT NO.</label>
+                <div class="form-icon">
+                    <i class="bi bi-person"></i>
+                    <input type="text" name="username" class="form-control py-2.5" id="username" placeholder="e.g., admin or EN10293" required autocomplete="username">
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label for="password" class="form-label font-monospace small text-muted">PASSWORD</label>
+                <div class="form-icon">
+                    <i class="bi bi-shield-lock"></i>
+                    <input type="password" name="password" class="form-control py-2.5" id="password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-login w-100 py-2.5 rounded-3 mb-2 text-white">
+                Sign In
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

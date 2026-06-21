@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | ABC University{% endblock %}
+{% block page_title %}System Administrator Dashboard{% endblock %}
+
+{% block content %}
+<!-- Quick Stats Cards Row -->
+<div class="row g-4 mb-5">
+    <div class="col-md-3">
+        <div class="card card-custom p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small font-monospace">TOTAL STUDENTS</span>
+                <h3 class="mb-0 mt-1 display-font text-dark">{{ total_students }}</h3>
+            </div>
+            <div class="bg-primary-subtle p-3 rounded-3" style="background-color: #e0f2fe;">
+                <i class="bi bi-people-fill fs-3 text-primary"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card card-custom p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small font-monospace">TOTAL SUBJECTS</span>
+                <h3 class="mb-0 mt-1 display-font text-dark">{{ total_subjects }}</h3>
+            </div>
+            <div class="bg-success-subtle p-3 rounded-3" style="background-color: #dcfce7;">
+                <i class="bi bi-book-half fs-3 text-success"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card card-custom p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small font-monospace">TOTAL EXAMS</span>
+                <h3 class="mb-0 mt-1 display-font text-dark">{{ total_exams }}</h3>
+            </div>
+            <div class="bg-warning-subtle p-3 rounded-3" style="background-color: #fef9c3;">
+                <i class="bi bi-calendar-event-fill fs-3 text-warning"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card card-custom p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small font-monospace">MARKS RECORDS</span>
+                <h3 class="mb-0 mt-1 display-font text-dark">{{ total_results }}</h3>
+            </div>
+            <div class="bg-info-subtle p-3 rounded-3" style="background-color: #ecfeff;">
+                <i class="bi bi-journal-check fs-3 text-info"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Charts / Stats Column -->
+    <div class="col-lg-6">
+        <div class="card card-custom p-4 mb-4" style="min-height: 380px;">
+            <h5 class="mb-4 display-font">Result Analytics</h5>
+            
+            <div class="row text-center mb-4">
+                <div class="col-6 border-end">
+                    <span class="text-muted small font-monospace d-block">PASS RATE</span>
+                    <h2 class="text-success display-font mt-1">
+                        {% if total_results > 0 %}
+                            {{ pass_count|dictsort:"percentage" }}
+                            <!-- Calculate percentage: (pass_count/total_results)*100 -->
+                            {{ pass_count }} / {{ total_results }}
+                        {% else %}
+                            0%
+                        {% endif %}
+                    </h2>
+                    <span class="badge bg-success-subtle text-success">Passing Students</span>
+                </div>
+                <div class="col-6">
+                    <span class="text-muted small font-monospace d-block">AVERAGE MARKS</span>
+                    <h2 class="text-indigo display-font mt-1" style="color: #6366f1;">{{ avg_percentage }}%</h2>
+                    <span class="badge bg-indigo-subtle text-indigo" style="color: #6366f1; background-color: #e0e7ff;">Overall Mean</span>
+                </div>
+            </div>
+
+            <!-- Subject Performance list -->
+            <h6 class="text-muted mb-3 font-monospace small">SUBJECT AVERAGE PERFORMANCE</h6>
+            <div class="subject-performance-list">
+                {% for stat in subject_stats %}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="fw-semibold">{{ stat.subject__subject_name }}</span>
+                            <span class="text-muted fw-bold">{{ stat.avg_pct|floatformat:1 }}%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-indigo" role="progressbar" style="width: {{ stat.avg_pct }}%; background-color: #6366f1;" aria-valuenow="{{ stat.avg_pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted small">No performance data available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Actions & Submissions Column -->
+    <div class="col-lg-6">
+        <div class="card card-custom p-4 mb-4" style="min-height: 380px;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="mb-0 display-font">Recent Marks Entry</h5>
+                <a href="{% url 'manage_results' %}" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="text-muted font-monospace small">
+                            <th>STUDENT</th>
+                            <th>SUBJECT</th>
+                            <th>MARKS</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in recent_results %}
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">{{ res.student.name }}</div>
+                                    <div class="text-muted small" style="font-size: 0.8rem;">{{ res.student.enrollment_no }}</div>
+                                </td>
+                                <td>
+                                    <div>{{ res.subject.subject_name }}</div>
+                                    <div class="text-muted small" style="font-size: 0.8rem;">{{ res.exam.exam_name }}</div>
+                                </td>
+                                <td class="fw-bold">{{ res.marks_obtained }}/{{ res.exam.max_marks }}</td>
+                                <td>
+                                    {% if res.status == 'Pass' %}
+                                        <span class="badge bg-success-subtle text-success">Pass</span>
+                                    {% else %}
+                                        <span class="badge bg-danger-subtle text-danger">Fail</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No marks entered yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Quick Action Links -->
+            <hr class="mt-auto">
+            <div class="d-flex gap-2 justify-content-end">
+                <a href="{% url 'student_add' %}" class="btn btn-primary btn-sm text-white px-3"><i class="bi bi-person-plus me-1"></i> Add Student</a>
+                <a href="{% url 'enter_marks' %}" class="btn btn-indigo btn-sm text-white px-3" style="background-color: #6366f1;"><i class="bi bi-plus-circle me-1"></i> Enter Marks</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

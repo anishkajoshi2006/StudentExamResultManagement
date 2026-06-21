@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Marks | ABC University{% endblock %}
+{% block page_title %}Student Marks Management{% endblock %}
+
+{% block content %}
+<div class="card card-custom p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="mb-0 display-font">Student Marks Registry</h5>
+        <div>
+            <a href="{% url 'publish_results' %}" class="btn btn-outline-indigo btn-sm px-3 me-2" style="color: #6366f1; border-color: #6366f1;">
+                <i class="bi bi-send-check me-1"></i> Publish Panel
+            </a>
+            <a href="{% url 'enter_marks' %}" class="btn btn-primary text-white btn-sm px-3">
+                <i class="bi bi-plus-circle me-1"></i> Enter Marks
+            </a>
+        </div>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr class="table-light text-muted font-monospace small">
+                    <th>STUDENT</th>
+                    <th>EXAM NAME</th>
+                    <th>SUBJECT</th>
+                    <th class="text-center">MARKS OBTAINED</th>
+                    <th class="text-center">PERCENTAGE</th>
+                    <th class="text-center">GRADE</th>
+                    <th class="text-center">STATUS</th>
+                    <th class="text-center">PUBLISHED</th>
+                    <th class="text-center">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for res in results %}
+                    <tr>
+                        <td>
+                            <strong class="text-dark">{{ res.student.name }}</strong>
+                            <div class="text-muted small" style="font-size: 0.8rem;">{{ res.student.enrollment_no }}</div>
+                        </td>
+                        <td>{{ res.exam.exam_name }}</td>
+                        <td>{{ res.subject.subject_name }}</td>
+                        <td class="text-center fw-bold">{{ res.marks_obtained }} / {{ res.exam.max_marks }}</td>
+                        <td class="text-center">{{ res.percentage }}%</td>
+                        <td class="text-center">
+                            <span class="badge bg-secondary-subtle text-dark px-2.5 py-1">{{ res.grade }}</span>
+                        </td>
+                        <td class="text-center">
+                            {% if res.status == 'Pass' %}
+                                <span class="badge bg-success-subtle text-success px-2.5 py-1">Pass</span>
+                            {% else %}
+                                <span class="badge bg-danger-subtle text-danger px-2.5 py-1">Fail</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if res.is_published %}
+                                <span class="text-success" title="Published to Student Portal"><i class="bi bi-check-circle-fill fs-5"></i></span>
+                            {% else %}
+                                <span class="text-muted" title="Hidden from Student Portal"><i class="bi bi-dash-circle fs-5"></i></span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex gap-1 justify-content-center">
+                                <a href="{% url 'edit_result' res.pk %}" class="btn btn-sm btn-outline-primary py-1 px-2.5">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="{% url 'delete_result' res.pk %}" class="btn btn-sm btn-outline-danger py-1 px-2.5">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-5">
+                            <i class="bi bi-journal-x fs-1 d-block mb-2 text-muted"></i>
+                            No marks have been recorded yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

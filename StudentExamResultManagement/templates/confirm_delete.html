@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirm Delete | ABC University{% endblock %}
+{% block page_title %}Confirm Deletion{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-custom p-4 border-danger">
+            <div class="text-center mb-4 text-danger">
+                <i class="bi bi-exclamation-triangle-fill display-3"></i>
+                <h4 class="mt-2 display-font">Are you absolute sure?</h4>
+            </div>
+            
+            <p class="text-center text-muted">
+                You are about to delete <strong>{{ object }}</strong>.<br>
+                This operation is permanent and cannot be undone. All linked records may also be affected.
+            </p>
+            
+            <form method="POST" class="d-flex gap-2 justify-content-center mt-4">
+                {% csrf_token %}
+                <a href="{% url cancel_url %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                <button type="submit" class="btn btn-danger px-4">Yes, Delete Permanent</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

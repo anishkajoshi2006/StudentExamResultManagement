@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard | ABC University{% endblock %}
+{% block page_title %}Teacher Academic Portal{% endblock %}
+
+{% block content %}
+<!-- Welcome & Profile Summary -->
+<div class="card card-custom p-4 mb-4">
+    <div class="d-flex align-items-center">
+        <div class="bg-indigo-subtle p-3 rounded-circle me-3" style="background-color: #e0e7ff; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+            <i class="bi bi-person-fill-check fs-2 text-indigo" style="color: #6366f1;"></i>
+        </div>
+        <div>
+            <h4 class="mb-1 display-font text-dark">{{ teacher.name }}</h4>
+            <span class="text-muted small">Department: <strong>{{ teacher.department }}</strong> | ID: <strong>{{ teacher.teacher_id }}</strong> | Email: <strong>{{ teacher.email }}</strong></span>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card card-custom p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small font-monospace">TOTAL STUDENTS</span>
+                <h3 class="mb-0 mt-1 display-font text-dark">{{ total_students }}</h3>
+            </div>
+            <div class="bg-primary-subtle p-3 rounded-3" style="background-color: #e0f2fe;">
+                <i class="bi bi-people-fill fs-3 text-primary"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card card-custom p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small font-monospace">TOTAL SUBJECTS</span>
+                <h3 class="mb-0 mt-1 display-font text-dark">{{ total_subjects }}</h3>
+            </div>
+            <div class="bg-success-subtle p-3 rounded-3" style="background-color: #dcfce7;">
+                <i class="bi bi-book-half fs-3 text-success"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card card-custom p-3 d-flex flex-row align-items-center justify-content-between">
+            <div>
+                <span class="text-muted small font-monospace">SCHEDULED EXAMS</span>
+                <h3 class="mb-0 mt-1 display-font text-dark">{{ total_exams }}</h3>
+            </div>
+            <div class="bg-warning-subtle p-3 rounded-3" style="background-color: #fef9c3;">
+                <i class="bi bi-calendar-event-fill fs-3 text-warning"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Quick Actions -->
+    <div class="col-lg-5">
+        <div class="card card-custom p-4 mb-4" style="min-height: 320px;">
+            <h5 class="mb-3 display-font">Grading Panel Actions</h5>
+            <p class="text-muted small">
+                As a teacher, you have permissions to enter new student marks and modify existing draft marks. Result publication (releasing scores to students) is restricted to the administrator.
+            </p>
+            <hr>
+            <div class="d-flex flex-column gap-2.5 mt-3">
+                <a href="{% url 'enter_marks' %}" class="btn btn-primary text-white py-2.5 rounded-3 w-100">
+                    <i class="bi bi-plus-circle me-1"></i> Record Exam Marks
+                </a>
+                <a href="{% url 'manage_results' %}" class="btn btn-outline-secondary py-2.5 rounded-3 w-100 mt-2">
+                    <i class="bi bi-journal-text me-1"></i> Manage Entered Marks
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Actions List -->
+    <div class="col-lg-7">
+        <div class="card card-custom p-4 mb-4" style="min-height: 320px;">
+            <h5 class="mb-4 display-font">Recent Marks Submissions</h5>
+            
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="text-muted font-monospace small">
+                            <th>STUDENT</th>
+                            <th>EXAM & SUBJECT</th>
+                            <th>MARKS RECORDED</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in recent_results %}
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">{{ res.student.name }}</div>
+                                    <div class="text-muted small" style="font-size: 0.8rem;">{{ res.student.enrollment_no }}</div>
+                                </td>
+                                <td>
+                                    <div>{{ res.exam.exam_name }}</div>
+                                    <div class="text-muted small" style="font-size: 0.8rem;">{{ res.subject.subject_name }}</div>
+                                </td>
+                                <td class="fw-bold">{{ res.marks_obtained }} / {{ res.exam.max_marks }}</td>
+                                <td>
+                                    {% if res.is_published %}
+                                        <span class="badge bg-success-subtle text-success">Published</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary-subtle text-dark">Draft</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No marks entered yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
